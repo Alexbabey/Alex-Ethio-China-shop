@@ -1,0 +1,121 @@
+const products = [
+  { id: 1, name: "Oversized Hoodie", category: "Hoodies", price: 64.99, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400" },
+  { id: 2, name: "Cargo Pants", category: "Bottoms", price: 54.99, image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400" },
+  { id: 3, name: "Graphic Tee", category: "T-Shirts", price: 29.99, image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400" },
+  { id: 4, name: "Bomber Jacket", category: "Outerwear", price: 89.99, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400" },
+  { id: 5, name: "Ripped Denim", category: "Jeans", price: 74.99, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400" },
+  { id: 6, name: "Snapback Cap", category: "Accessories", price: 24.99, image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400" },
+  { id: 7, name: "Crewneck Sweatshirt", category: "Sweatshirts", price: 49.99, image: "https://images.unsplash.com/photo-1572495641004-28421ae29b7f?w=400" },
+  { id: 8, name: "Street Shorts", category: "Shorts", price: 39.99, image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400" }
+];
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function saveCart() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  document.querySelector('.cart-count').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+  renderCartItems();
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) { existing.quantity++; }
+  else { cart.push({ ...product, quantity: 1 }); }
+  saveCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+}
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').style.display = 'block';
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').style.display = 'none';
+}
+
+function renderCartItems() {
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const cartActions = document.getElementById('cartActions');
+  
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p class="empty-cart">Cart is empty</p>';
+    cartTotal.style.display = 'none';
+    cartActions.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                </div>
+                <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+            </div>
+        `).join('');
+    cartTotal.style.display = 'block';
+    cartActions.style.display = 'flex';
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    document.getElementById('totalPrice').textContent = total.toFixed(2);
+  }
+}
+
+function sendWhatsAppOrder() {
+  const phoneNumber = '+251963297050';
+  let message = 'Hello THREADS! I want to order:%0A%0A';
+  cart.forEach(item => {
+    message += `- ${item.name} ($${item.price.toFixed(2)}) x ${item.quantity}%0A`;
+  });
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  message += `%0ATotal: $${total.toFixed(2)}%0A%0A`;
+  message += 'Please confirm my order.';
+  window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+}
+
+function sendEmailOrder() {
+  let orderDetails = '';
+  cart.forEach(item => {
+    orderDetails += `- ${item.name} ($${item.price.toFixed(2)}) x ${item.quantity}%0D%0A`;
+  });
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  orderDetails += `%0D%0ATotal: $${total.toFixed(2)}%0D%0A`;
+  const subject = 'New Order - THREADS';
+  const body = `Hello THREADS,%0D%0A%0D%0AI want to order:%0D%0A%0D%0A${orderDetails}%0D%0APlease contact me to confirm.`;
+  window.open(`mailto:alexbabey632@gmail.com?subject=${subject}&body=${body}`, '_blank');
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  products.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <div class="product-info">
+                <p class="category">${p.category}</p>
+                <h3>${p.name}</h3>
+                <p class="price">$${p.price.toFixed(2)}</p>
+                <button class="add-to-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+        `;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('Thanks! You are subscribed.');
+  this.reset();
+});
+
+renderProducts();
+document.querySelector('.cart-count').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+renderCartItems();

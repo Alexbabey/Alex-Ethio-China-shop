@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Ethio-China Shop | Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="close-cart" onclick="closeCart()">✕</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Cart is empty</p>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display:none;">
+            <p>Total: $<span id="totalPrice">0.00</span></p>
+        </div>
+        <div class="cart-actions" style="display:none;" id="cartActions">
+            <button class="btn" onclick="sendWhatsAppOrder()">Order via WhatsApp</button>
+            <button class="btn btn-email" onclick="sendEmailOrder()">Order via Email</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">ALEX ETHIO-CHINA</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#sale">Sale</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="openCart()">🛒<span class="cart-count">0</span></div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Streetwear. Reborn.</h1>
+            <p>Bold fits for bold moves</p>
+            <a href="#shop" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="shop">
+        <h2>New Drops</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Sale -->
+    <section id="sale" class="sale-banner">
+        <h2>Up to 40% Off</h2>
+        <p>Limited time on selected items</p>
+        <a href="#" class="btn">Shop Sale</a>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>Questions? Reach out to us anytime.</p>
+        <div class="contact-info">
+            <p><strong>WhatsApp:</strong> +251 963 297 050</p>
+            <p><strong>Email:</strong> alexbabey632@gmail.com</p>
+        </div>
+        <form id="subscribeForm">
+            <input type="email" placeholder="Your email for updates" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Alex Ethio-China Shop. Created by Alex Babey Asresa. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
